@@ -1,0 +1,6 @@
+/database/
+/test_*
+*.sql
+/uploads/
+/node_modules/
+.env
