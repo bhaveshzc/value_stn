@@ -417,6 +417,23 @@ function renderInstagram(videos) {
     refreshRevealAnimations(instagramTrack);
 }
 
+function setVideoModalMuted(isMuted) {
+    if (!videoModalPlayer) {
+        return;
+    }
+
+    videoModalPlayer.muted = isMuted;
+    videoModalPlayer.defaultMuted = isMuted;
+
+    if (isMuted) {
+        videoModalPlayer.setAttribute("muted", "");
+        return;
+    }
+
+    videoModalPlayer.removeAttribute("muted");
+    videoModalPlayer.volume = 1;
+}
+
 function openVideoModal(trigger) {
     if (!videoModal || !videoModalPlayer || !videoModalLink) {
         console.warn("[VALUE STATION] Reel modal elements are missing.");
@@ -445,12 +462,10 @@ function openVideoModal(trigger) {
     videoModalLink.href = reelData.instagram_link;
     videoModalLink.setAttribute("aria-label", `Open ${reelData.title} in Instagram`);
     videoModalPlayer.pause();
-    videoModalPlayer.muted = true;
-    videoModalPlayer.defaultMuted = true;
+    setVideoModalMuted(false);
     videoModalPlayer.loop = true;
     videoModalPlayer.playsInline = true;
     videoModalPlayer.autoplay = true;
-    videoModalPlayer.setAttribute("muted", "");
     videoModalPlayer.setAttribute("loop", "");
     videoModalPlayer.setAttribute("playsinline", "");
     videoModalPlayer.setAttribute("autoplay", "");
@@ -464,7 +479,7 @@ function openVideoModal(trigger) {
     videoModalPlayer.load();
     openLayer(videoModal);
     videoModalPlayer.play().catch(() => {
-        // Autoplay can fail silently in some browsers.
+        // Fall back to requiring a direct interaction if the browser blocks audio autoplay.
     });
 }
 
@@ -474,6 +489,7 @@ function closeVideoModal() {
     }
 
     videoModalPlayer.pause();
+    setVideoModalMuted(true);
     videoModalPlayer.removeAttribute("src");
     videoModalPlayer.removeAttribute("poster");
     videoModalPlayer.load();

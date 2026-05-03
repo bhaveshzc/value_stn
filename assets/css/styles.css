@@ -1495,6 +1495,39 @@ main {
     font-weight: 800;
 }
 
+.option-group__title {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.size-guide-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #111111;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    opacity: 0.9;
+    transition: opacity var(--transition), color var(--transition);
+}
+
+.size-guide-btn:hover,
+.size-guide-btn:focus-visible {
+    color: #000000;
+    opacity: 1;
+    transform: none;
+}
+
+.size-guide-btn:focus-visible {
+    outline: none;
+}
+
 .option-list {
     display: flex;
     flex-wrap: wrap;
@@ -1568,6 +1601,90 @@ main {
     color: var(--ink);
     font-size: 0.84rem;
     font-weight: 700;
+}
+
+.size-modal__dialog {
+    width: min(520px, 100%);
+    padding: 20px;
+    border-radius: 24px;
+}
+
+.size-modal__body {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.size-modal__status {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.size-chart-table-wrap {
+    overflow-x: auto;
+}
+
+#sizeChartTable,
+.size-chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+}
+
+#sizeChartTable th,
+#sizeChartTable td,
+.size-chart-table th,
+.size-chart-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid rgba(18, 17, 16, 0.08);
+}
+
+#sizeChartTable th,
+.size-chart-table th {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+#sizeChartTable td,
+.size-chart-table td {
+    font-size: 0.92rem;
+    color: var(--ink);
+}
+
+.size-modal__notes {
+    display: grid;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.size-modal .icon-button,
+.size-close-btn {
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    transition: all 0.25s ease;
+}
+
+.size-modal .icon-button:hover,
+.size-modal .icon-button:focus-visible,
+.size-close-btn:hover,
+.size-close-btn:focus-visible {
+    background: #000000;
+    color: #ffffff;
+}
+
+.size-modal .icon-button:hover svg,
+.size-modal .icon-button:focus-visible svg {
+    color: inherit;
+}
+
+.size-close-btn {
+    width: 100%;
 }
 
 .vs-footer {
@@ -2051,6 +2168,19 @@ main {
         gap: 8px;
         margin-top: 6px;
         font-size: 0.66rem;
+    }
+
+    .size-modal__dialog {
+        width: min(95%, 100%);
+        padding: 16px;
+    }
+
+    #sizeChartTable th,
+    #sizeChartTable td,
+    .size-chart-table th,
+    .size-chart-table td {
+        padding: 8px;
+        font-size: 12px;
     }
 
     #new-arrivals .slider-actions,

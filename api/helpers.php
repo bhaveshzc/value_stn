@@ -86,3 +86,51 @@ function api_log(string $event, array $context = []): void
 
     error_log('[VALUE STATION API] ' . $event . ($parts ? ' | ' . implode(', ', $parts) : ''));
 }
+
+function normalize_asset_url(string $url): string
+{
+    $url = trim($url);
+    
+    // If empty, return as-is
+    if ($url === '') {
+        return $url;
+    }
+    
+    // If it's already a full URL (http:// or https://), return as-is
+    if (preg_match('~^https?://~', $url)) {
+        return $url;
+    }
+    
+    // If it starts with /, it's an absolute path - need to prepend site base
+    if (strpos($url, '/') === 0) {
+        // Calculate the site base path from the current script location
+        // For API endpoints like /api/products/get_all.php, we need to go up one level
+        static $basePath = null;
+        
+        if ($basePath === null) {
+            // Get the script path: e.g., /value_S/api/products/get_all.php
+            $scriptPath = $_SERVER['SCRIPT_NAME'] ?? '';
+            
+            // Find the base path by removing /api/* parts
+            // e.g., /value_S/api/products/get_all.php -> /value_S/
+            if (preg_match('~^(.+?)/api/~', $scriptPath, $matches)) {
+                $basePath = $matches[1] . '/';
+            } else {
+                // Fallback: assume site is at root
+                $basePath = '/';
+            }
+        }
+        
+        // If the url doesn't already start with basePath, prepend it
+        if ($basePath !== '/' && strpos($url, $basePath) !== 0) {
+            return $basePath . ltrim($url, '/');
+        }
+    }
+    
+    return $url;
+}
+
+function normalize_asset_urls(array $urls): array
+{
+    return array_map(static fn(string $url): string => normalize_asset_url($url), $urls);
+}

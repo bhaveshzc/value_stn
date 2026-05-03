@@ -53,7 +53,10 @@ require_once __DIR__ . '/includes/site-shell.php';
 
                         <div class="option-group">
                             <div class="option-group__header">
-                                <span>Size</span>
+                                <span class="option-group__title">
+                                    <span>Size</span>
+                                    <button class="size-guide-btn" type="button" data-size-guide-trigger>Size Guide</button>
+                                </span>
                                 <span class="option-group__hint">Required</span>
                             </div>
                             <div class="option-list" data-size-options></div>
@@ -78,7 +81,6 @@ require_once __DIR__ . '/includes/site-shell.php';
                         </div>
 
                         <div class="utility-row">
-                            <span class="stock-pill" data-stock-pill>Choose a variant to check stock</span>
                             <span class="mini-copy">Cart state is saved locally in your browser.</span>
                         </div>
 
@@ -91,8 +93,10 @@ require_once __DIR__ . '/includes/site-shell.php';
     <?php render_cart_drawer(); ?>
     <?php render_policy_modal(); ?>
     <?php render_product_order_modal(); ?>
+    <?php render_size_chart_modal(); ?>
     <?php render_site_footer(); ?>
 
     <script type="module" src="./assets/js/product.js"></script>
+    <script type="module" src="./assets/js/product-size-chart.js"></script>
 </body>
 </html>

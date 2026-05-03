@@ -24,7 +24,7 @@ function group_images_by_product(array $images): array
         $grouped[$productId][] = [
             'id' => (int) $image['id'],
             'product_id' => $productId,
-            'image_url' => (string) $image['image_url'],
+            'image_url' => normalize_asset_url((string) $image['image_url']),
             'is_primary' => (int) $image['is_primary'],
             'sort_order' => (int) $image['sort_order'],
         ];
@@ -96,11 +96,11 @@ function hydrate_product_summary(array $product, array $images): array
         'name' => (string) $product['name'],
         'price' => (float) $product['price'],
         'description' => (string) $product['description'],
-        'image_url' => $primaryImage,
+        'image_url' => normalize_asset_url($primaryImage),
         'category' => (string) $product['category'],
         'created_at' => (string) $product['created_at'],
-        'primary_image' => $primaryImage,
-        'secondary_image' => $secondaryImage,
+        'primary_image' => normalize_asset_url($primaryImage),
+        'secondary_image' => normalize_asset_url($secondaryImage),
     ];
 }
 
@@ -164,9 +164,16 @@ function fetch_all_hero_slides(): array
     $pdo = db();
     if ($pdo && db_has_table('hero_slides')) {
         try {
-            return $pdo
+            $slides = $pdo
                 ->query('SELECT id, image_url, title, subtitle, button_text, redirect_link, is_active, created_at FROM hero_slides ORDER BY id DESC')
                 ->fetchAll();
+            
+            // Normalize image URLs for all slides
+            foreach ($slides as &$slide) {
+                $slide['image_url'] = normalize_asset_url((string) $slide['image_url']);
+            }
+            
+            return $slides;
         } catch (Throwable $exception) {
             set_runtime_demo_mode();
         }
@@ -182,9 +189,13 @@ function fetch_hero_slide_by_id(int $id): ?array
         try {
             $statement = $pdo->prepare('SELECT id, image_url, title, subtitle, button_text, redirect_link, is_active, created_at FROM hero_slides WHERE id = :id LIMIT 1');
             $statement->execute(['id' => $id]);
-            $row = $statement->fetch();
-
-            return $row ?: null;
+            $slide = $statement->fetch();
+            
+            if ($slide) {
+                $slide['image_url'] = normalize_asset_url((string) $slide['image_url']);
+            }
+            
+            return $slide ?: null;
         } catch (Throwable $exception) {
             set_runtime_demo_mode();
         }
@@ -409,6 +420,77 @@ function fetch_product_detail(int $id): ?array
     }
 
     return null;
+}
+
+function fetch_size_chart_for_product(int $productId): array
+{
+    $pdo = db();
+
+    if (!$pdo || !db_has_table('size_charts')) {
+        return [
+            'rows' => [],
+            'notes' => [],
+            'available' => false,
+        ];
+    }
+
+    try {
+        $statement = $pdo->prepare('
+            SELECT id, product_id, size_label, chest, length, shoulder, notes
+            FROM size_charts
+            WHERE product_id = :product_id
+            ORDER BY id ASC
+        ');
+        $statement->execute(['product_id' => $productId]);
+
+        $rows = array_map(static function (array $row): array {
+            return [
+                'id' => (int) $row['id'],
+                'product_id' => (int) $row['product_id'],
+                'size_label' => trim((string) ($row['size_label'] ?? '')),
+                'chest' => trim((string) ($row['chest'] ?? '')),
+                'length' => trim((string) ($row['length'] ?? '')),
+                'shoulder' => trim((string) ($row['shoulder'] ?? '')),
+                'notes' => trim((string) ($row['notes'] ?? '')),
+            ];
+        }, $statement->fetchAll());
+
+        usort($rows, static function (array $left, array $right): int {
+            return [size_rank($left['size_label']), $left['size_label'], $left['id']]
+                <=> [size_rank($right['size_label']), $right['size_label'], $right['id']];
+        });
+
+        $notes = [];
+
+        foreach ($rows as $row) {
+            $note = trim((string) ($row['notes'] ?? ''));
+            if ($note !== '' && !in_array($note, $notes, true)) {
+                $notes[] = $note;
+            }
+        }
+
+        $rows = array_map(static function (array $row): array {
+            unset($row['id'], $row['notes']);
+            return $row;
+        }, $rows);
+
+        return [
+            'rows' => $rows,
+            'notes' => $notes,
+            'available' => true,
+        ];
+    } catch (Throwable $exception) {
+        api_log('size_chart.fetch_failed', [
+            'product_id' => $productId,
+            'error' => $exception->getMessage(),
+        ]);
+
+        return [
+            'rows' => [],
+            'notes' => [],
+            'available' => false,
+        ];
+    }
 }
 
 function fetch_instagram_videos(): array

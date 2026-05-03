@@ -29,7 +29,6 @@ const productDescription = document.querySelector("[data-product-description]");
 const sizeOptions = document.querySelector("[data-size-options]");
 const colorOptions = document.querySelector("[data-color-options]");
 const selectionNote = document.querySelector("[data-selection-note]");
-const stockPill = document.querySelector("[data-stock-pill]");
 const addToCartButton = document.querySelector("[data-add-to-cart]");
 const orderWhatsAppButton = document.querySelector("[data-order-whatsapp]");
 const productView = document.querySelector("[data-product-view]");
@@ -232,20 +231,21 @@ function renderSelectionState() {
     const hasPurchasableVariants = variants.some((variant) => Number(variant.stock) > 0);
     const { variant } = getSelectionState();
     const hasSelections = Boolean(state.selectedSize && state.selectedColor && variant);
-    const isInStock = hasSelections && Number(variant.stock) > 0;
 
-    if (!hasVariantOptions) {
-        selectionNote.textContent = "Size and color options will appear after variants are added for this product.";
-        stockPill.textContent = "Variants pending";
-    } else if (!hasSelections) {
-        selectionNote.textContent = "Please select a size and color before continuing.";
-        stockPill.textContent = "Choose a variant to check stock";
-    } else if (isInStock) {
-        selectionNote.textContent = `${variant.stock} units available for this combination.`;
-        stockPill.textContent = `In stock: ${variant.stock}`;
-    } else {
-        selectionNote.textContent = "This variant is currently out of stock.";
-        stockPill.textContent = "Out of stock";
+    if (selectionNote) {
+        let note = "";
+
+        if (!hasVariantOptions) {
+            note = "Size and color options will appear after variants are added for this product.";
+        } else if (!hasPurchasableVariants) {
+            note = "This product will be available to order soon.";
+        } else if (!hasSelections) {
+            note = "Please select a size and color before continuing.";
+        }
+
+        selectionNote.textContent = note;
+        selectionNote.hidden = note === "";
+        selectionNote.setAttribute("aria-hidden", note === "" ? "true" : "false");
     }
 
     addToCartButton.disabled = !state.product || !hasPurchasableVariants;

@@ -297,6 +297,37 @@ function render_product_order_modal(): void
     <?php
 }
 
+function render_size_chart_modal(): void
+{
+    ?>
+    <div class="modal size-modal" data-modal data-size-chart-modal aria-hidden="true">
+        <div class="modal__dialog size-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="size-chart-modal-title">
+            <div class="modal__header">
+                <div>
+                    <p class="section-label">Measurements</p>
+                    <h2 id="size-chart-modal-title" data-size-chart-title>Size Guide</h2>
+                </div>
+                <button class="icon-button" type="button" aria-label="Close size guide" data-size-chart-close>
+                    <?= site_icon('close'); ?>
+                </button>
+            </div>
+
+            <div class="size-modal__body">
+                <p class="size-modal__status" data-size-chart-status aria-live="polite">Tap Size Guide to load measurements.</p>
+                <div class="size-chart-table-wrap">
+                    <table id="sizeChartTable" class="size-chart-table" data-size-chart-table aria-describedby="size-chart-support"></table>
+                </div>
+                <div class="size-modal__notes" id="size-chart-support">
+                    <p data-size-chart-note-primary>Model is 5'10 wearing size M</p>
+                    <p data-size-chart-note-secondary>For loose fit, go one size up</p>
+                </div>
+                <button class="button button--secondary size-close-btn" type="button" data-size-chart-close>Close</button>
+            </div>
+        </div>
+    </div>
+    <?php
+}
+
 function render_site_footer(): void
 {
     ?>
