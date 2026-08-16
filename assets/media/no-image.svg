@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">No image available</title>
+  <desc id="desc">Neutral fallback artwork for products without a stored image.</desc>
+  <defs>
+    <linearGradient id="fallback-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f5f0" />
+      <stop offset="100%" stop-color="#dfd8cb" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#fallback-gradient)" />
+  <rect x="88" y="112" width="624" height="776" rx="32" fill="#fffdfa" fill-opacity="0.72" />
+  <path d="M224 688l112-132 96 108 144-180 96 204H224z" fill="#d5cec2" />
+  <circle cx="314" cy="356" r="54" fill="#d5cec2" />
+  <text x="400" y="808" text-anchor="middle" fill="#1f1f1f" font-size="36" font-family="Manrope, Arial, sans-serif" font-weight="700">VALUE STATION</text>
+  <text x="400" y="852" text-anchor="middle" fill="#5d5b57" font-size="26" font-family="Manrope, Arial, sans-serif">Image coming soon</text>
+</svg>

@@ -1,0 +1,32 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/node_modules/
+/vendor/
+
+# Runtime uploads and generated media
+/uploads/
+/assets/uploads/
+
+# Local test files
+/test_*
+test_*
+
+# Logs, caches, and OS/editor files
+*.log
+*.tmp
+*.cache
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local database dumps and backups. Keep schema/migration files in database/.
+*.dump.sql
+*dump*.sql
+*backup*.sql
+*local*.sql
+*.bak
