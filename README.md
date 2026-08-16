@@ -1,3 +1,4 @@
+<img width="1918" height="947" alt="Screenshot 2026-08-16 110935" src="https://github.com/user-attachments/assets/09c7f54f-6546-4cd7-a4d9-b6713d72b1c5" />
 # VALUE STATION
 
 https://valuestation.xo.je/?i=1
