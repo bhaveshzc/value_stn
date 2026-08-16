@@ -9,10 +9,14 @@ if ($method !== 'POST') {
     json_error('Method not allowed. Use POST to upload images.', 405);
 }
 
+<<<<<<< HEAD
 require_admin_auth();
 
 $pdo = require_db(['products', 'product_images']);
 $data = request_data();
+=======
+$pdo = require_db(['product_images']);
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
 
 // Get product ID
 $productId = (int) ($data['product_id'] ?? request_int('product_id') ?? 0);
@@ -27,11 +31,19 @@ if (!$checkStmt->fetch()) {
     json_error('Product not found.', 404);
 }
 
+<<<<<<< HEAD
+=======
+$data = request_data();
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
 $uploadedImages = [];
 
 try {
     if (isset($_FILES['images']) && is_array($_FILES['images']['name'])) {
+<<<<<<< HEAD
         $uploadDir = product_upload_directory();
+=======
+        $uploadDir = dirname(__DIR__, 2) . '/assets/uploads/products/';
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }
@@ -49,16 +61,31 @@ try {
                 continue;
             }
 
+<<<<<<< HEAD
+=======
+            // Validate file type
+            $allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+            $fileType = $_FILES['images']['type'][$i];
+            if (!in_array($fileType, $allowedTypes)) {
+                continue;
+            }
+
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
             // Validate file size (max 5MB)
             if ($_FILES['images']['size'][$i] > 5 * 1024 * 1024) {
                 continue;
             }
 
+<<<<<<< HEAD
             $extension = uploaded_image_extension((string) $_FILES['images']['tmp_name'][$i]);
             if ($extension === null) {
                 continue;
             }
 
+=======
+            // Generate unique filename
+            $extension = pathinfo($_FILES['images']['name'][$i], PATHINFO_EXTENSION);
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
             $uniqueName = uniqid('product_' . $productId . '_', true) . '.' . $extension;
             $filePath = $uploadDir . $uniqueName;
 
@@ -73,14 +100,22 @@ try {
 
                 $imageStmt->execute([
                     'product_id' => $productId,
+<<<<<<< HEAD
                     'image_url' => product_upload_public_path($uniqueName),
+=======
+                    'image_url' => '/value_S/assets/uploads/products/' . $uniqueName,
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
                     'is_primary' => $isPrimary,
                     'sort_order' => $maxSort + $successCount + 1,
                 ]);
 
                 $uploadedImages[] = [
                     'id' => (int) $pdo->lastInsertId(),
+<<<<<<< HEAD
                     'image_url' => product_upload_public_path($uniqueName),
+=======
+                    'image_url' => '/value_S/assets/uploads/products/' . $uniqueName,
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
                     'is_primary' => $isPrimary,
                     'sort_order' => $maxSort + $successCount + 1,
                 ];
@@ -112,5 +147,10 @@ try {
         'product_id' => $productId,
     ]);
 
+<<<<<<< HEAD
     json_error('Failed to upload images.', 500);
 }
+=======
+    json_error('Failed to upload images: ' . $exception->getMessage(), 500);
+}
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8

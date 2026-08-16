@@ -6,7 +6,10 @@ const resetButton = document.querySelector("[data-form-reset]");
 const banner = document.querySelector("[data-admin-banner]");
 const tableBody = document.querySelector("[data-slides-table]");
 const submitButton = document.querySelector("[data-form-submit]");
+<<<<<<< HEAD
 const ADMIN_TOKEN_STORAGE_KEY = "value_station_admin_api_token";
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
 
 const state = {
     slides: [],
@@ -30,6 +33,7 @@ function setBanner(message = "", type = "info") {
     banner.classList.toggle("is-error", type === "error");
 }
 
+<<<<<<< HEAD
 function getStoredAdminToken() {
     return window.localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) || "";
 }
@@ -79,6 +83,8 @@ async function adminFetchJson(url, options = {}) {
     }
 }
 
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
 function resetForm() {
     form.reset();
     form.slide_id.value = "";
@@ -167,7 +173,11 @@ async function saveSlide(event) {
     const url = slideId ? `${endpoint}?id=${slideId}` : endpoint;
 
     try {
+<<<<<<< HEAD
         await adminFetchJson(url, {
+=======
+        await fetchJson(url, {
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
             method,
             headers: {
                 "Content-Type": "application/json",
@@ -190,7 +200,11 @@ async function deleteSlide(slideId) {
     }
 
     try {
+<<<<<<< HEAD
         await adminFetchJson(`${endpoint}?id=${slideId}`, {
+=======
+        await fetchJson(`${endpoint}?id=${slideId}`, {
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
             method: "DELETE",
         });
         setBanner("Slide deleted successfully.");

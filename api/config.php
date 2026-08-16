@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+<<<<<<< HEAD
 function load_env_file(string $path): void
 {
     if (!is_readable($path)) {
@@ -30,6 +31,8 @@ function load_env_file(string $path): void
     }
 }
 
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
 function app_config(): array
 {
     static $config = null;
@@ -38,8 +41,11 @@ function app_config(): array
         return $config;
     }
 
+<<<<<<< HEAD
     load_env_file(dirname(__DIR__) . '/.env');
 
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
     $config = [
         'db' => [
             'host' => getenv('DB_HOST') ?: 'localhost',
@@ -49,7 +55,10 @@ function app_config(): array
             'pass' => getenv('DB_PASS') ?: '',
             'charset' => 'utf8mb4',
         ],
+<<<<<<< HEAD
         'admin_api_token' => getenv('ADMIN_API_TOKEN') ?: '',
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
     ];
 
     return $config;

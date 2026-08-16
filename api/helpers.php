@@ -26,16 +26,20 @@ function json_error(string $message, int $status = 400, array $extra = []): neve
 
 function request_data(): array
 {
+<<<<<<< HEAD
     static $cached = null;
 
     if ($cached !== null) {
         return $cached;
     }
 
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
     $raw = file_get_contents('php://input');
     if (is_string($raw) && trim($raw) !== '') {
         $decoded = json_decode($raw, true);
         if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+<<<<<<< HEAD
             $cached = $decoded;
             return $cached;
         }
@@ -73,11 +77,27 @@ function request_array_field(array $data, string $key): array
     if (is_string($value) && trim($value) !== '') {
         $decoded = json_decode($value, true);
         if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
             return $decoded;
         }
     }
 
+<<<<<<< HEAD
     return [];
+=======
+    return is_array($_POST) ? $_POST : [];
+}
+
+function request_int(string $key): ?int
+{
+    if (!isset($_GET[$key])) {
+        return null;
+    }
+
+    $value = filter_var($_GET[$key], FILTER_VALIDATE_INT);
+    return $value === false ? null : (int) $value;
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
 }
 
 function as_bool_int($value): int
@@ -120,6 +140,7 @@ function api_log(string $event, array $context = []): void
     error_log('[VALUE STATION API] ' . $event . ($parts ? ' | ' . implode(', ', $parts) : ''));
 }
 
+<<<<<<< HEAD
 function is_local_request(): bool
 {
     $remoteAddress = $_SERVER['REMOTE_ADDR'] ?? '';
@@ -195,6 +216,8 @@ function product_upload_public_path(string $filename): string
     return '/assets/uploads/products/' . ltrim($filename, '/');
 }
 
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
 function normalize_asset_url(string $url): string
 {
     $url = trim($url);
@@ -216,11 +239,19 @@ function normalize_asset_url(string $url): string
         static $basePath = null;
         
         if ($basePath === null) {
+<<<<<<< HEAD
             // Get the script path: e.g., /store/api/products/get_all.php
             $scriptPath = $_SERVER['SCRIPT_NAME'] ?? '';
             
             // Find the base path by removing /api/* parts
             // e.g., /store/api/products/get_all.php -> /store/
+=======
+            // Get the script path: e.g., /value_S/api/products/get_all.php
+            $scriptPath = $_SERVER['SCRIPT_NAME'] ?? '';
+            
+            // Find the base path by removing /api/* parts
+            // e.g., /value_S/api/products/get_all.php -> /value_S/
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
             if (preg_match('~^(.+?)/api/~', $scriptPath, $matches)) {
                 $basePath = $matches[1] . '/';
             } else {

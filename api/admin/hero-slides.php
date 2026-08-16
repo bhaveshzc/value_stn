@@ -13,14 +13,20 @@ switch ($method) {
         break;
 
     case 'POST':
+<<<<<<< HEAD
         require_admin_auth();
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
         json_success(create_hero_slide(request_data()), 201, [
             'demo_mode' => false,
         ]);
         break;
 
     case 'PUT':
+<<<<<<< HEAD
         require_admin_auth();
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
         $id = request_int('id');
         if ($id === null || $id < 1) {
             json_error('A valid slide ID is required for updates.', 422);
@@ -32,7 +38,10 @@ switch ($method) {
         break;
 
     case 'DELETE':
+<<<<<<< HEAD
         require_admin_auth();
+=======
+>>>>>>> 07aa59bcdd454c678f4d61ff069149614ffb26b8
         $id = request_int('id');
         if ($id === null || $id < 1) {
             json_error('A valid slide ID is required for deletion.', 422);
