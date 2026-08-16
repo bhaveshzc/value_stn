@@ -1,5 +1,7 @@
 # VALUE STATION
 
+https://valuestation.xo.je/?i=1
+
 A premium black-and-white clothing eCommerce MVP built with PHP, MySQL, vanilla JS, and Swiper.js.
 
 ## Stack
